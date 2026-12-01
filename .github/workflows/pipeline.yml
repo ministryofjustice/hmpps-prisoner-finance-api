@@ -161,7 +161,7 @@ jobs:
             az deployment group create \
             --subscription "${{ secrets.AZ_SUBSCRIPTION_ID }}" \
             --resource-group "dashboards" \
-            --template-file "./deploy/dashboards/prisoner-finance-template-arm.json" \
+            --template-file "./deploy/dashboards/prisoner-finance-template-dev.json" \
             --parameters serializedData="$(jq -c . ./deploy/dashboards/dashboard-data.json)"
 
   deploy_dev:
