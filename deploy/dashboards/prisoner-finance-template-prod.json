@@ -4,7 +4,7 @@
   "parameters": {
     "dashboardName": {
       "type": "string",
-      "defaultValue": "Prisoner-Finance-Dashboard-Prod",
+      "defaultValue": "Prisoner-Finance-Dashboard",
       "metadata": {
         "description": "Name of the Azure Monitor Dashboard with Grafana resource."
       }
