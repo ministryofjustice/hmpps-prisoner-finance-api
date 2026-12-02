@@ -157,7 +157,7 @@
           },
           "datasource": {
             "type": "grafana-azure-monitor-datasource",
-            "uid": "azuremonitor"
+            "uid": "azure-monitor"
           },
           "queryType": "Azure Log Analytics",
           "refId": "A",
@@ -249,7 +249,7 @@
           "subscription": "__AZ_SUBSCRIPTION_ID__",
           "datasource": {
             "type": "grafana-azure-monitor-datasource",
-            "uid": "azuremonitor"
+            "uid": "azure-monitor"
           }
         }
       ],
@@ -259,7 +259,7 @@
     {
       "datasource": {
         "type": "grafana-azure-monitor-datasource",
-        "uid": "azuremonitor"
+        "uid": "azure-monitor"
       },
       "fieldConfig": {
         "defaults": {
@@ -371,7 +371,7 @@
           "subscription": "__AZ_SUBSCRIPTION_ID__",
           "datasource": {
             "type": "grafana-azure-monitor-datasource",
-            "uid": "azuremonitor"
+            "uid": "azure-monitor"
           }
         }
       ],
@@ -381,7 +381,7 @@
     {
       "datasource": {
         "type": "grafana-azure-monitor-datasource",
-        "uid": "azuremonitor"
+        "uid": "azure-monitor"
       },
       "fieldConfig": {
         "defaults": {
@@ -493,7 +493,7 @@
           "subscription": "__AZ_SUBSCRIPTION_ID__",
           "datasource": {
             "type": "grafana-azure-monitor-datasource",
-            "uid": "azuremonitor"
+            "uid": "azure-monitor"
           }
         }
       ],
@@ -503,7 +503,7 @@
     {
       "datasource": {
         "type": "grafana-azure-monitor-datasource",
-        "uid": "azuremonitor"
+        "uid": "azure-monitor"
       },
       "fieldConfig": {
         "defaults": {
@@ -613,7 +613,7 @@
           "subscription": "__AZ_SUBSCRIPTION_ID__",
           "datasource": {
             "type": "grafana-azure-monitor-datasource",
-            "uid": "azuremonitor"
+            "uid": "azure-monitor"
           }
         }
       ],
@@ -733,7 +733,7 @@
           "subscription": "__AZ_SUBSCRIPTION_ID__",
           "datasource": {
             "type": "grafana-azure-monitor-datasource",
-            "uid": "azuremonitor"
+            "uid": "azure-monitor"
           }
         }
       ],
