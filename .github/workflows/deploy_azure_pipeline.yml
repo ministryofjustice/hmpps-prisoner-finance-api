@@ -25,7 +25,7 @@ jobs:
         with:
           client-id: ${{ secrets.AZ_CLIENT_ID }}
           tenant-id: ${{ secrets.AZ_TENANT_ID }}
-          subscription-id: ${{ secrets.AZ_SUBSCRIPTION_ID }}
+          subscription-id: ${{ vars.AZ_SUBSCRIPTION_ID }}
           client-secret: ${{ secrets.AZ_CLIENT_SECRET }}
 
       - name: Deploy_dashboard
@@ -34,12 +34,12 @@ jobs:
           inlineScript: |
 
             # 1. Replace placeholders in the JSON file
-            sed -i "s/__AZ_SUBSCRIPTION_ID__/${{ secrets.AZ_SUBSCRIPTION_ID }}/g" ./deploy/dashboards/dashboard-data.json
+            sed -i "s/__AZ_SUBSCRIPTION_ID__/${{ vars.AZ_SUBSCRIPTION_ID }}/g" ./deploy/dashboards/dashboard-data.json
             sed -i "s/__DASHBOARD_RESOURCE_GROUP__/${{ vars.DASHBOARD_RESOURCE_GROUP }}/g" ./deploy/dashboards/dashboard-data.json
             sed -i "s/__DASHBOARD_RESOURCE_NAME__/${{ vars.DASHBOARD_RESOURCE_NAME }}/g" ./deploy/dashboards/dashboard-data.json
 
             az deployment group create \
-            --subscription "${{ secrets.AZ_SUBSCRIPTION_ID }}" \
+            --subscription "${{ vars.AZ_SUBSCRIPTION_ID }}" \
             --resource-group "dashboards" \
             --template-file "./deploy/dashboards/prisoner-finance-template-dev.json" \
             --parameters serializedData="$(jq -c . ./deploy/dashboards/dashboard-data.json)"
@@ -58,7 +58,7 @@ jobs:
         with:
           client-id: ${{ secrets.AZ_CLIENT_ID }}
           tenant-id: ${{ secrets.AZ_TENANT_ID }}
-          subscription-id: ${{ secrets.AZ_SUBSCRIPTION_ID }}
+          subscription-id: ${{ vars.AZ_SUBSCRIPTION_ID }}
           client-secret: ${{ secrets.AZ_CLIENT_SECRET }}
 
       - name: Deploy_dashboard
@@ -67,12 +67,12 @@ jobs:
           inlineScript: |
 
             # 1. Replace placeholders in the JSON file
-            sed -i "s/__AZ_SUBSCRIPTION_ID__/${{ secrets.AZ_SUBSCRIPTION_ID }}/g" ./deploy/dashboards/dashboard-data.json
+            sed -i "s/__AZ_SUBSCRIPTION_ID__/${{ vars.AZ_SUBSCRIPTION_ID }}/g" ./deploy/dashboards/dashboard-data.json
             sed -i "s/__DASHBOARD_RESOURCE_GROUP__/${{ vars.DASHBOARD_RESOURCE_GROUP }}/g" ./deploy/dashboards/dashboard-data.json
             sed -i "s/__DASHBOARD_RESOURCE_NAME__/${{ vars.DASHBOARD_RESOURCE_NAME }}/g" ./deploy/dashboards/dashboard-data.json
 
             az deployment group create \
-            --subscription "${{ secrets.AZ_SUBSCRIPTION_ID }}" \
+            --subscription "${{ vars.AZ_SUBSCRIPTION_ID }}" \
             --resource-group "dashboards" \
             --template-file "./deploy/dashboards/prisoner-finance-template-prod.json" \
             --parameters serializedData="$(jq -c . ./deploy/dashboards/dashboard-data.json)"
