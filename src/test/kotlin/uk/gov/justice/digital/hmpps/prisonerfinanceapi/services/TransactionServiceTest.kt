@@ -58,7 +58,7 @@ class TransactionServiceTest {
         PagedResponseStatementEntryResponse(content = emptyList(), pageNumber = 1, pageSize = 25, totalElements = 0, totalPages = 1, isLastPage = true),
       )
 
-      val response = transactionService.getPrisonerTransactionsByAccountId(
+      val response = transactionService.getTransactionsByAccountId(
         accountId = prisonerId,
         startDate = null,
         endDate = null,
@@ -125,7 +125,7 @@ class TransactionServiceTest {
         ),
       ).thenReturn(statementPage)
 
-      val responseContent = transactionService.getPrisonerTransactionsByAccountId(prisonerId, null, null, credit = true, debit = true, pageNumber = 1, pageSize = 25, subAccountId = null).content
+      val responseContent = transactionService.getTransactionsByAccountId(prisonerId, null, null, credit = true, debit = true, pageNumber = 1, pageSize = 25, subAccountId = null).content
 
       assertThat(responseContent).hasSize(2)
       assertThat(responseContent[0].description).isEqualTo(statementPageContents[0].description)
@@ -179,7 +179,7 @@ class TransactionServiceTest {
 
       whenever(generalLedgerApiClient.getStatementForAccountId(prisonerId, null, null, credit = true, debit = true, pageNumber = 1, pageSize = 25, subAccountId = null)).thenReturn(statementPage)
 
-      val responseContent = transactionService.getPrisonerTransactionsByAccountId(prisonerId, null, null, credit = true, debit = true, pageNumber = 1, pageSize = 25, subAccountId = null).content
+      val responseContent = transactionService.getTransactionsByAccountId(prisonerId, null, null, credit = true, debit = true, pageNumber = 1, pageSize = 25, subAccountId = null).content
 
       assertThat(responseContent).hasSize(1)
       assertThat(responseContent[0].description).isEqualTo(statementPageContents[0].description)
@@ -215,7 +215,7 @@ class TransactionServiceTest {
       whenever(generalLedgerApiClient.getStatementForAccountId(prisonerId, null, null, credit = true, debit = true, subAccountId = null)).thenReturn(statementPage)
 
       assertThatThrownBy {
-        transactionService.getPrisonerTransactionsByAccountId(prisonerId, null, null, credit = true, debit = true, pageNumber = 1, pageSize = 25, subAccountId = null)
+        transactionService.getTransactionsByAccountId(prisonerId, null, null, credit = true, debit = true, pageNumber = 1, pageSize = 25, subAccountId = null)
       }.isInstanceOf(CustomException::class.java)
         .extracting("status")
         .isEqualTo(HttpStatus.INTERNAL_SERVER_ERROR)
@@ -265,7 +265,7 @@ class TransactionServiceTest {
         ),
       ).thenReturn(statementPage)
 
-      val responseContent = transactionService.getPrisonerTransactionsByAccountId(prisonerId, null, null, credit = true, debit = true, pageNumber = 1, pageSize = 25, subAccountId = null, description = expectedDescription).content
+      val responseContent = transactionService.getTransactionsByAccountId(prisonerId, null, null, credit = true, debit = true, pageNumber = 1, pageSize = 25, subAccountId = null, description = expectedDescription).content
 
       assertThat(responseContent).hasSize(1)
       assertThat(responseContent[0].description).isEqualTo(expectedDescription)

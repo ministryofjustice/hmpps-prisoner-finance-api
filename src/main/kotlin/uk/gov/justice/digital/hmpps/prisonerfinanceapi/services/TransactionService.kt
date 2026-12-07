@@ -20,7 +20,7 @@ import java.util.UUID
 @Service
 class TransactionService(@Autowired private val generalLedgerApiClient: GeneralLedgerApiClient) {
 
-  fun getPrisonerTransactionsByAccountId(
+  fun getTransactionsByAccountId(
     accountId: UUID,
     startDate: LocalDate?,
     endDate: LocalDate?,

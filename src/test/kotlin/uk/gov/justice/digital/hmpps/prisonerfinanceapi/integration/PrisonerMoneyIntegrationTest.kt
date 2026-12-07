@@ -37,7 +37,7 @@ class PrisonerMoneyIntegrationTest : IntegrationTestBase() {
   val serviceTestHelpers = ServiceTestHelpers()
 
   @Nested
-  inner class PrisonerSubAccountBalance {
+  inner class SubAccountBalance {
     @ParameterizedTest
     @CsvSource(ROLE_PRISONER_FINANCE__PROFILE__RW, ROLE_PRISONER_FINANCE__PROFILE__RO)
     fun `should return 200 and sub account balance when sent a valid account reference`(role: String) {
@@ -63,7 +63,7 @@ class PrisonerMoneyIntegrationTest : IntegrationTestBase() {
       generalLedgerApi.stubGetSubAccountBalance(subAccountId = subAccountId, balanceAmount = amount)
 
       val responseBody = webTestClient.get()
-        .uri("/prisoners/$accountRef/money/balance/$subAccountRef")
+        .uri("/accounts/$accountRef/money/balance/$subAccountRef")
         .headers(setAuthorisation(roles = listOf(role)))
         .exchange()
         .expectStatus().isOk
@@ -81,7 +81,7 @@ class PrisonerMoneyIntegrationTest : IntegrationTestBase() {
       val subAccountRef = "CASH"
 
       webTestClient.get()
-        .uri("/prisoners/$accountRef/money/balance/$subAccountRef")
+        .uri("/accounts/$accountRef/money/balance/$subAccountRef")
         .exchange()
         .expectStatus().isEqualTo(HttpStatus.UNAUTHORIZED)
     }
@@ -92,7 +92,7 @@ class PrisonerMoneyIntegrationTest : IntegrationTestBase() {
       val subAccountRef = "CASH"
 
       webTestClient.get()
-        .uri("/prisoners/$accountRef/money/balance/$subAccountRef")
+        .uri("/accounts/$accountRef/money/balance/$subAccountRef")
         .headers(setAuthorisation(roles = listOf("WRONG_ROLE")))
         .exchange()
         .expectStatus().isEqualTo(HttpStatus.FORBIDDEN)
@@ -109,7 +109,7 @@ class PrisonerMoneyIntegrationTest : IntegrationTestBase() {
         returnAccountId = accountId,
       )
       webTestClient.get()
-        .uri("/prisoners/$accountRef/money/balance/$subAccountRef")
+        .uri("/accounts/$accountRef/money/balance/$subAccountRef")
         .headers(setAuthorisation(roles = listOf(ROLE_PRISONER_FINANCE__PROFILE__RO)))
         .exchange()
         .expectStatus().isEqualTo(HttpStatus.NOT_FOUND)
@@ -124,7 +124,7 @@ class PrisonerMoneyIntegrationTest : IntegrationTestBase() {
       generalLedgerApi.stubGetAccountListWithNoAccount(accountRef)
 
       webTestClient.get()
-        .uri("/prisoners/$accountRef/money/balance/$subAccountRef")
+        .uri("/accounts/$accountRef/money/balance/$subAccountRef")
         .headers(setAuthorisation(roles = listOf(ROLE_PRISONER_FINANCE__PROFILE__RO)))
         .exchange()
         .expectStatus().isEqualTo(HttpStatus.NOT_FOUND)
@@ -138,7 +138,7 @@ class PrisonerMoneyIntegrationTest : IntegrationTestBase() {
       generalLedgerApi.stubAnyRequestThrows500()
 
       webTestClient.get()
-        .uri("/prisoners/$accountRef/money/balance/$subAccountRef")
+        .uri("/accounts/$accountRef/money/balance/$subAccountRef")
         .headers(setAuthorisation(roles = listOf(ROLE_PRISONER_FINANCE__PROFILE__RO)))
         .exchange()
         .expectStatus().isEqualTo(HttpStatus.BAD_GATEWAY)
@@ -146,7 +146,7 @@ class PrisonerMoneyIntegrationTest : IntegrationTestBase() {
   }
 
   @Nested
-  inner class PrisonerAccountBalance {
+  inner class AccountBalance {
     @ParameterizedTest
     @CsvSource(ROLE_PRISONER_FINANCE__PROFILE__RW, ROLE_PRISONER_FINANCE__PROFILE__RO)
     fun `should return 200 and account balance when sent a valid account reference`(role: String) {
@@ -158,7 +158,7 @@ class PrisonerMoneyIntegrationTest : IntegrationTestBase() {
       generalLedgerApi.stubGetAccountBalance(accountId = accountId, balanceAmount = amount)
 
       val responseBody = webTestClient.get()
-        .uri("/prisoners/$accountRef/money/balance")
+        .uri("/accounts/$accountRef/money/balance")
         .headers(setAuthorisation(roles = listOf(role)))
         .exchange()
         .expectStatus().isOk
@@ -174,7 +174,7 @@ class PrisonerMoneyIntegrationTest : IntegrationTestBase() {
     fun `should return 401 when not authorized`() {
       val accountRef = "AF123F33"
       webTestClient.get()
-        .uri("/prisoners/$accountRef/money/balance")
+        .uri("/accounts/$accountRef/money/balance")
         .exchange()
         .expectStatus().isEqualTo(HttpStatus.UNAUTHORIZED)
     }
@@ -184,7 +184,7 @@ class PrisonerMoneyIntegrationTest : IntegrationTestBase() {
       val accountRef = "AF123F33"
 
       webTestClient.get()
-        .uri("/prisoners/$accountRef/money/balance")
+        .uri("/accounts/$accountRef/money/balance")
         .headers(setAuthorisation(roles = listOf("WRONG_ROLE")))
         .exchange()
         .expectStatus().isEqualTo(HttpStatus.FORBIDDEN)
@@ -196,7 +196,7 @@ class PrisonerMoneyIntegrationTest : IntegrationTestBase() {
       generalLedgerApi.stubGetAccountListWithNoAccount(accountRef)
 
       webTestClient.get()
-        .uri("/prisoners/$accountRef/money/balance")
+        .uri("/accounts/$accountRef/money/balance")
         .headers(setAuthorisation(roles = listOf(ROLE_PRISONER_FINANCE__PROFILE__RO)))
         .exchange()
         .expectStatus().isEqualTo(HttpStatus.NOT_FOUND)
@@ -209,7 +209,7 @@ class PrisonerMoneyIntegrationTest : IntegrationTestBase() {
       generalLedgerApi.stubAnyRequestThrows500()
 
       webTestClient.get()
-        .uri("/prisoners/$accountRef/money/balance")
+        .uri("/accounts/$accountRef/money/balance")
         .headers(setAuthorisation(roles = listOf(ROLE_PRISONER_FINANCE__PROFILE__RO)))
         .exchange()
         .expectStatus().isEqualTo(HttpStatus.BAD_GATEWAY)
@@ -217,7 +217,7 @@ class PrisonerMoneyIntegrationTest : IntegrationTestBase() {
   }
 
   @Nested
-  inner class PrisonerTransactions {
+  inner class AccountTransactions {
     @ParameterizedTest
     @CsvSource(ROLE_PRISONER_FINANCE__PROFILE__RW, ROLE_PRISONER_FINANCE__PROFILE__RO)
     fun `return a empty list of transactions when sent a valid account reference with no transactions`(role: String) {
@@ -239,7 +239,7 @@ class PrisonerMoneyIntegrationTest : IntegrationTestBase() {
       generalLedgerApi.stubGetStatementEntriesPage(accountId, emptyPage, startDate, endDate)
 
       val responseBody = webTestClient.get()
-        .uri("/prisoners/$accountRef/money/transactions?startDate=$startDate&endDate=$endDate")
+        .uri("/accounts/$accountRef/money/transactions?startDate=$startDate&endDate=$endDate")
         .headers(setAuthorisation(roles = listOf(role)))
         .exchange()
         .expectStatus().isOk()
@@ -309,7 +309,7 @@ class PrisonerMoneyIntegrationTest : IntegrationTestBase() {
       generalLedgerApi.stubGetStatementEntriesPage(accountId, statementPage)
 
       val responseBody = webTestClient.get()
-        .uri("/prisoners/$accountRef/money/transactions")
+        .uri("/accounts/$accountRef/money/transactions")
         .headers(setAuthorisation(roles = listOf(role)))
         .exchange()
         .expectStatus().isOk
@@ -387,7 +387,7 @@ class PrisonerMoneyIntegrationTest : IntegrationTestBase() {
       generalLedgerApi.stubGetStatementEntriesPage(accountId, statementPage)
 
       val responseBody = webTestClient.get()
-        .uri("/prisoners/${parentAccount.reference}/money/transactions")
+        .uri("/accounts/${parentAccount.reference}/money/transactions")
         .headers(setAuthorisation(roles = listOf(role)))
         .exchange()
         .expectStatus().isOk
@@ -461,7 +461,7 @@ class PrisonerMoneyIntegrationTest : IntegrationTestBase() {
 
       val exception =
         webTestClient.get()
-          .uri("/prisoners/${parentAccountPrisoner.reference}/money/transactions")
+          .uri("/accounts/${parentAccountPrisoner.reference}/money/transactions")
           .headers(setAuthorisation(roles = listOf(role)))
           .exchange()
           .expectStatus().is5xxServerError
@@ -476,7 +476,7 @@ class PrisonerMoneyIntegrationTest : IntegrationTestBase() {
     fun `should return 401 when not authorized`() {
       val accountRef = "AF123F33"
       webTestClient.get()
-        .uri("/prisoners/$accountRef/money/transactions")
+        .uri("/accounts/$accountRef/money/transactions")
         .exchange()
         .expectStatus().isEqualTo(HttpStatus.UNAUTHORIZED)
     }
@@ -486,7 +486,7 @@ class PrisonerMoneyIntegrationTest : IntegrationTestBase() {
       val accountRef = "AF123F33"
 
       webTestClient.get()
-        .uri("/prisoners/$accountRef/money/transactions")
+        .uri("/accounts/$accountRef/money/transactions")
         .headers(setAuthorisation(roles = listOf("WRONG_ROLE")))
         .exchange()
         .expectStatus().isEqualTo(HttpStatus.FORBIDDEN)
@@ -499,7 +499,7 @@ class PrisonerMoneyIntegrationTest : IntegrationTestBase() {
       generalLedgerApi.stubGetAccountListWithNoAccount(accountRef)
 
       webTestClient.get()
-        .uri("/prisoners/$accountRef/money/transactions")
+        .uri("/accounts/$accountRef/money/transactions")
         .headers(setAuthorisation(roles = listOf(ROLE_PRISONER_FINANCE__PROFILE__RO)))
         .exchange()
         .expectStatus().isEqualTo(HttpStatus.NOT_FOUND)
@@ -511,7 +511,7 @@ class PrisonerMoneyIntegrationTest : IntegrationTestBase() {
       generalLedgerApi.stubAnyRequestThrows500()
 
       webTestClient.get()
-        .uri("/prisoners/$accountRef/money/transactions")
+        .uri("/accounts/$accountRef/money/transactions")
         .headers(setAuthorisation(roles = listOf(ROLE_PRISONER_FINANCE__PROFILE__RO)))
         .exchange()
         .expectStatus().isEqualTo(HttpStatus.BAD_GATEWAY)
@@ -563,7 +563,7 @@ class PrisonerMoneyIntegrationTest : IntegrationTestBase() {
       generalLedgerApi.stubGetStatementEntriesPage(accountId, page)
 
       val responseBody = webTestClient.get()
-        .uri("/prisoners/$accountRef/money/transactions?pageNumber=${page.pageNumber}&pageSize=${page.pageSize}&page=$page")
+        .uri("/accounts/$accountRef/money/transactions?pageNumber=${page.pageNumber}&pageSize=${page.pageSize}&page=$page")
         .headers(setAuthorisation(roles = listOf(ROLE_PRISONER_FINANCE__PROFILE__RO)))
         .exchange()
         .expectStatus().isOk()
@@ -635,7 +635,7 @@ class PrisonerMoneyIntegrationTest : IntegrationTestBase() {
       generalLedgerApi.stubGetStatementEntriesPage(accountId, page)
 
       webTestClient.get()
-        .uri("/prisoners/$accountRef/money/transactions")
+        .uri("/accounts/$accountRef/money/transactions")
         .headers(setAuthorisation(roles = listOf(ROLE_PRISONER_FINANCE__PROFILE__RO)))
         .exchange()
         .expectStatus().isOk()
@@ -701,7 +701,7 @@ class PrisonerMoneyIntegrationTest : IntegrationTestBase() {
       generalLedgerApi.stubGetStatementEntriesPage(accountId, page)
 
       webTestClient.get()
-        .uri("/prisoners/$accountRef/money/transactions?credit=$credit&debit=$debit")
+        .uri("/accounts/$accountRef/money/transactions?credit=$credit&debit=$debit")
         .headers(setAuthorisation(roles = listOf(ROLE_PRISONER_FINANCE__PROFILE__RO)))
         .exchange()
         .expectStatus().isOk()
@@ -764,7 +764,7 @@ class PrisonerMoneyIntegrationTest : IntegrationTestBase() {
       generalLedgerApi.stubGetStatementEntriesPage(accountId, page)
 
       val response = webTestClient.get()
-        .uri("/prisoners/$accountRef/money/transactions?description=$descriptionSearch")
+        .uri("/accounts/$accountRef/money/transactions?description=$descriptionSearch")
         .headers(setAuthorisation(roles = listOf(ROLE_PRISONER_FINANCE__PROFILE__RO)))
         .exchange()
         .expectStatus().isOk()
@@ -838,7 +838,7 @@ class PrisonerMoneyIntegrationTest : IntegrationTestBase() {
       )
 
       webTestClient.get()
-        .uri("/prisoners/$accountRef/money/transactions")
+        .uri("/accounts/$accountRef/money/transactions")
         .headers(setAuthorisation(roles = listOf(ROLE_PRISONER_FINANCE__PROFILE__RO)))
         .exchange()
         .expectStatus().isOk()
@@ -922,7 +922,7 @@ class PrisonerMoneyIntegrationTest : IntegrationTestBase() {
       )
 
       webTestClient.get()
-        .uri("/prisoners/$accountRef/money/transactions?subAccountReference=${subAccountCashPrisoner.reference}")
+        .uri("/accounts/$accountRef/money/transactions?subAccountReference=${subAccountCashPrisoner.reference}")
         .headers(setAuthorisation(roles = listOf(ROLE_PRISONER_FINANCE__PROFILE__RO)))
         .exchange()
         .expectStatus().isOk()
@@ -1006,7 +1006,7 @@ class PrisonerMoneyIntegrationTest : IntegrationTestBase() {
       )
 
       val error = webTestClient.get()
-        .uri("/prisoners/$accountRef/money/transactions?subAccountReference=INVALID_REFERENCE")
+        .uri("/accounts/$accountRef/money/transactions?subAccountReference=INVALID_REFERENCE")
         .headers(setAuthorisation(roles = listOf(ROLE_PRISONER_FINANCE__PROFILE__RO)))
         .exchange()
         .expectStatus().isNotFound()
@@ -1025,7 +1025,7 @@ class PrisonerMoneyIntegrationTest : IntegrationTestBase() {
       generalLedgerApi.stubGetAccountListWithAccount(accountRef, parentAccountPrisoner.id)
       generalLedgerApi.stubGetStatementEntriesPageReturnsPageOutOfBoundError(parentAccountPrisoner.id)
       val error = webTestClient.get()
-        .uri("/prisoners/$accountRef/money/transactions?page=9999")
+        .uri("/accounts/$accountRef/money/transactions?page=9999")
         .headers(setAuthorisation(roles = listOf(ROLE_PRISONER_FINANCE__PROFILE__RO)))
         .exchange()
         .expectStatus().isBadRequest
@@ -1037,7 +1037,7 @@ class PrisonerMoneyIntegrationTest : IntegrationTestBase() {
     @Test
     fun `should return 400 when credit query is malformed`() {
       webTestClient.get()
-        .uri("/prisoners/ABCXX123/money/transactions?credit=ABD")
+        .uri("/accounts/ABCXX123/money/transactions?credit=ABD")
         .headers(setAuthorisation(roles = listOf(ROLE_PRISONER_FINANCE__PROFILE__RO)))
         .exchange()
         .expectStatus().isBadRequest
@@ -1046,7 +1046,7 @@ class PrisonerMoneyIntegrationTest : IntegrationTestBase() {
     @Test
     fun `should return 400 when debit query is malformed`() {
       webTestClient.get()
-        .uri("/prisoners/ABCXX123/money/transactions?debit=ABD")
+        .uri("/accounts/ABCXX123/money/transactions?debit=ABD")
         .headers(setAuthorisation(roles = listOf(ROLE_PRISONER_FINANCE__PROFILE__RO)))
         .exchange()
         .expectStatus().isBadRequest
@@ -1055,7 +1055,7 @@ class PrisonerMoneyIntegrationTest : IntegrationTestBase() {
     @Test
     fun `should return 400 when startDate query is malformed`() {
       webTestClient.get()
-        .uri("/prisoners/ABCXX123/money/transactions?startDate=ABD")
+        .uri("/accounts/ABCXX123/money/transactions?startDate=ABD")
         .headers(setAuthorisation(roles = listOf(ROLE_PRISONER_FINANCE__PROFILE__RO)))
         .exchange()
         .expectStatus().isBadRequest
@@ -1064,7 +1064,7 @@ class PrisonerMoneyIntegrationTest : IntegrationTestBase() {
     @Test
     fun `should return 400 when endDate query is malformed`() {
       webTestClient.get()
-        .uri("/prisoners/ABCXX123/money/transactions?endDate=ABD")
+        .uri("/accounts/ABCXX123/money/transactions?endDate=ABD")
         .headers(setAuthorisation(roles = listOf(ROLE_PRISONER_FINANCE__PROFILE__RO)))
         .exchange()
         .expectStatus().isBadRequest
@@ -1073,7 +1073,7 @@ class PrisonerMoneyIntegrationTest : IntegrationTestBase() {
     @Test
     fun `should return 400 when pageNumber query is malformed`() {
       webTestClient.get()
-        .uri("/prisoners/ABCXX123/money/transactions?pageNumber=ABD")
+        .uri("/accounts/ABCXX123/money/transactions?pageNumber=ABD")
         .headers(setAuthorisation(roles = listOf(ROLE_PRISONER_FINANCE__PROFILE__RO)))
         .exchange()
         .expectStatus().isBadRequest
@@ -1082,7 +1082,7 @@ class PrisonerMoneyIntegrationTest : IntegrationTestBase() {
     @Test
     fun `should return 400 when pageSize query is malformed`() {
       webTestClient.get()
-        .uri("/prisoners/ABCXX123/money/transactions?pageSize=ABD")
+        .uri("/accounts/ABCXX123/money/transactions?pageSize=ABD")
         .headers(setAuthorisation(roles = listOf(ROLE_PRISONER_FINANCE__PROFILE__RO)))
         .exchange()
         .expectStatus().isBadRequest

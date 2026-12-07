@@ -29,15 +29,15 @@ import uk.gov.justice.hmpps.kotlin.common.ErrorResponse
 import java.time.LocalDate
 import java.util.UUID
 
-@Tag(name = "Prisoner money controller")
+@Tag(name = "Account money controller")
 @RestController
-class PrisonerMoneyController(
+class AccountMoneyController(
   private val transactionService: TransactionService,
   private val accountService: AccountService,
 ) {
   @Operation(
-    summary = "Get list of transactions for a prisoner",
-    description = "Returns a list of transactions for a given prisoner number",
+    summary = "Get list of transactions for an account",
+    description = "Returns a list of transactions for a given account reference",
     parameters = [
       Parameter(
         name = "startDate",
@@ -110,9 +110,9 @@ class PrisonerMoneyController(
   )
   @SecurityRequirement(name = "bearer-jwt", scopes = [ROLE_PRISONER_FINANCE__PROFILE__RW, ROLE_PRISONER_FINANCE__PROFILE__RO])
   @PreAuthorize("hasAnyAuthority('$ROLE_PRISONER_FINANCE__PROFILE__RO','$ROLE_PRISONER_FINANCE__PROFILE__RW')")
-  @GetMapping("/prisoners/{prisonNumber}/money/transactions")
-  fun getListOfTransactionsForPrisonNumber(
-    @PathVariable prisonNumber: String,
+  @GetMapping("/accounts/{accountReference}/money/transactions")
+  fun getListOfTransactionsForAccountReference(
+    @PathVariable accountReference: String,
     @RequestParam(required = false) startDate: LocalDate?,
     @RequestParam(required = false) endDate: LocalDate?,
     @RequestParam @Min(1) pageNumber: Int = 1,
@@ -122,7 +122,7 @@ class PrisonerMoneyController(
     @RequestParam(required = false) subAccountReference: String?,
     @RequestParam(required = false) description: String?,
   ): ResponseEntity<PagedPrisonerTransactionResponse> {
-    val account = accountService.getAccountByReference(prisonNumber)
+    val account = accountService.getAccountByReference(accountReference)
     if (account == null) throw CustomException(status = HttpStatus.NOT_FOUND, message = "Account not found")
 
     var subAccountId: UUID? = null
@@ -131,7 +131,7 @@ class PrisonerMoneyController(
       subAccountId = account.subAccounts.firstOrNull({ acc -> acc.reference == subAccountReference.uppercase() })?.id
         ?: throw CustomException(status = HttpStatus.NOT_FOUND, message = "Sub account not found")
     }
-    val transactions = transactionService.getPrisonerTransactionsByAccountId(
+    val transactions = transactionService.getTransactionsByAccountId(
       accountId = account.id,
       startDate = startDate,
       endDate = endDate,
@@ -147,14 +147,14 @@ class PrisonerMoneyController(
   }
 
   @Operation(
-    summary = "Gets the total balance of a prisoner",
-    description = "Returns the total balance of a prisoner",
+    summary = "Gets the total balance of an account",
+    description = "Returns the total balance of an account",
   )
   @ApiResponses(
     value = [
       ApiResponse(
         responseCode = "200",
-        description = "Retrieved the total prisoner's balance",
+        description = "Retrieved the total account balance",
         content = [Content(mediaType = "application/json", schema = Schema(implementation = AccountBalanceResponse::class))],
       ),
       ApiResponse(
@@ -186,11 +186,11 @@ class PrisonerMoneyController(
   )
   @SecurityRequirement(name = "bearer-jwt", scopes = [ROLE_PRISONER_FINANCE__PROFILE__RW, ROLE_PRISONER_FINANCE__PROFILE__RO])
   @PreAuthorize("hasAnyAuthority('$ROLE_PRISONER_FINANCE__PROFILE__RO','$ROLE_PRISONER_FINANCE__PROFILE__RW')")
-  @GetMapping("/prisoners/{prisonNumber}/money/balance")
+  @GetMapping("/accounts/{accountReference}/money/balance")
   fun getAccountBalance(
-    @PathVariable prisonNumber: String,
+    @PathVariable accountReference: String,
   ): ResponseEntity<AccountBalanceResponse> {
-    val account = accountService.getAccountByReference(prisonNumber)
+    val account = accountService.getAccountByReference(accountReference)
 
     if (account == null) throw CustomException(status = HttpStatus.NOT_FOUND, message = "Account not found")
 
@@ -200,8 +200,8 @@ class PrisonerMoneyController(
   }
 
   @Operation(
-    summary = "Gets the sub account balance of a prisoner",
-    description = "Returns the sub account balance of a prisoner",
+    summary = "Gets the sub account balance",
+    description = "Returns the sub account balance",
   )
   @ApiResponses(
     value = [
@@ -239,12 +239,12 @@ class PrisonerMoneyController(
   )
   @SecurityRequirement(name = "bearer-jwt", scopes = [ROLE_PRISONER_FINANCE__PROFILE__RW, ROLE_PRISONER_FINANCE__PROFILE__RO])
   @PreAuthorize("hasAnyAuthority('$ROLE_PRISONER_FINANCE__PROFILE__RO','$ROLE_PRISONER_FINANCE__PROFILE__RW')")
-  @GetMapping("/prisoners/{prisonNumber}/money/balance/{subAccountReference}")
+  @GetMapping("/accounts/{accountReference}/money/balance/{subAccountReference}")
   fun getSubAccountBalance(
-    @PathVariable prisonNumber: String,
+    @PathVariable accountReference: String,
     @PathVariable subAccountReference: String,
   ): ResponseEntity<SubAccountBalanceResponse> {
-    val account = accountService.getAccountByReference(prisonNumber)
+    val account = accountService.getAccountByReference(accountReference)
       ?: throw CustomException(status = HttpStatus.NOT_FOUND, message = "Account not found")
 
     val subAccountId = account.subAccounts.firstOrNull { acc -> acc.reference == subAccountReference }?.id
