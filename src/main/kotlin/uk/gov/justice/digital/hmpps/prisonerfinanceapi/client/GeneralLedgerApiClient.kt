@@ -86,10 +86,10 @@ class GeneralLedgerApiClient(
     },
   )
 
-  fun getAccountByRef(prisonerNumber: String): List<AccountResponse> = handleExceptions(
+  fun getAccountByRef(accountReference: String): List<AccountResponse> = handleExceptions(
     {
-      accountApi.getAccounts(prisonerNumber).block()
-        ?: throw IllegalStateException("Received null response when retrieving account by reference $prisonerNumber")
+      accountApi.getAccounts(accountReference).block()
+        ?: throw IllegalStateException("Received null response when retrieving account by reference $accountReference")
     },
   )
 
