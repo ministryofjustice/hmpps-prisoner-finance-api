@@ -11,7 +11,7 @@ plugins {
   kotlin("plugin.spring") version "2.4.21"
   id("org.openapi.generator") version "7.28.0"
   id("jacoco")
-  kotlin("plugin.jpa") version "2.4.21"
+  kotlin("plugin.jpa") version "2.5.0"
 }
 
 configurations {
