@@ -27,13 +27,13 @@ hmpps:
     provider: localstack
     queues:
       domainevents:
-        queueName: prisoner-finance-event-queue
-        dlqName: prisoner-finance-event-dlq
+        queueName: prisoner-finance-api-event-queue
+        dlqName: prisoner-finance-api-event-dlq
         subscribeTopicId: domainevents
         subscribeFilter: '{"eventType":[ "core-person-record.prison.record.created", "prison-offender-events.prisoner.merged", "OFFENDER-INSERTED" ] }'
     topics:
       domainevents:
-        arn: arn:aws:sns:eu-west-2:000000000000:11111111-2222-3333-4444-555555555555
+        arn: arn:aws:sns:eu-west-2:000000000000:11111111-2222-3333-4444-pfapi
 
 general-ledger-api:
   url: http://localhost:8091
