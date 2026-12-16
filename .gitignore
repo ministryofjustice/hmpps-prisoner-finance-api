@@ -6,8 +6,6 @@
 # localstack
 volume
 
-.snyk
-
 .env*
 
 .idea/
