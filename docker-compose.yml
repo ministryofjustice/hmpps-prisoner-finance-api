@@ -17,7 +17,7 @@ services:
 
   hmpps-prisoner-finance-api-db:
     container_name: hmpps-prisoner-finance-api-db
-    image: postgres:16.15
+    image: postgres:16.16
     restart: always
     networks:
       - hmpps
