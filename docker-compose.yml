@@ -17,7 +17,7 @@ services:
 
   hmpps-prisoner-finance-api-db:
     container_name: hmpps-prisoner-finance-api-db
-    image: postgres:16.16
+    image: postgres:19.0
     restart: always
     networks:
       - hmpps
@@ -75,7 +75,7 @@ services:
 
   hmpps-prisoner-finance-general-ledger-db:
     container_name: hmpps-prisoner-finance-general-ledger-db
-    image: postgres:16
+    image: postgres:19
     restart: always
     networks:
       - hmpps
